@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramadan Quest Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar card">
+      <div>
+        <h1>🎮 Ramadan Quest Tracker</h1>
+        <p>Complete tasks, gain XP, and climb ranks.</p>
+      </div>
+      <button id="resetBtn" class="danger">Reset Progress</button>
+    </header>
+
+    <section class="stats-grid">
+      <article class="card stat">
+        <h2>Rank</h2>
+        <p id="rankLabel" class="value">Rookie</p>
+      </article>
+      <article class="card stat">
+        <h2>XP</h2>
+        <p id="xpLabel" class="value">0</p>
+      </article>
+      <article class="card stat">
+        <h2>Streak</h2>
+        <p id="streakLabel" class="value">0 days</p>
+      </article>
+      <article class="card stat">
+        <h2>Prize Chest</h2>
+        <p id="coinsLabel" class="value">0 coins</p>
+      </article>
+    </section>
+
+    <section class="card add-task">
+      <h2>Add New Quest</h2>
+      <form id="taskForm">
+        <label>
+          Task Name
+          <input required id="taskTitle" type="text" placeholder="Example: CPP Lecture 4" />
+        </label>
+        <label>
+          Due Time
+          <input required id="taskDue" type="datetime-local" />
+        </label>
+        <label>
+          Reward XP
+          <input id="taskReward" type="number" min="5" max="300" value="50" />
+        </label>
+        <button type="submit">Add Quest</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Active Quests</h2>
+        <p>Missed quests reduce your XP and rank progress.</p>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </div>
+
+  <template id="taskTemplate">
+    <li class="task-item">
+      <div>
+        <h3 class="task-title"></h3>
+        <p class="task-meta"></p>
+      </div>
+      <div class="task-actions">
+        <button class="complete">✅ Complete</button>
+        <button class="remove">🗑 Remove</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
